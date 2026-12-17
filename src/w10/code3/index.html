@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <!-- W11-3 세 가지 글자 크기 시스템 그래프
+     가로축: 화면 너비 / 세로축: 글자 크기(px)
+     슬라이더로 화면 너비를 바꾸며 세 방식의 값을 비교해 보세요. -->
+
+    <main class="lab">
+      <header class="lab__head">
+        <h1>화면 너비에 따른 글자 크기</h1>
+        <p>
+          기준값 — Mobile 375px: 16px × 1.2 · Tablet 768px: 17px × 1.25 ·
+          Desktop 1440px: 18px × 1.333
+        </p>
+      </header>
+
+      <fieldset class="steps">
+        <legend>단계</legend>
+        <label>
+          <input type="radio" name="step" value="0" />
+          step 0
+        </label>
+        <label>
+          <input type="radio" name="step" value="1" />
+          step 1
+        </label>
+        <label>
+          <input type="radio" name="step" value="2" />
+          step 2
+        </label>
+        <label>
+          <input type="radio" name="step" value="3" />
+          step 3
+        </label>
+        <label>
+          <input type="radio" name="step" value="4" />
+          step 4
+        </label>
+        <label>
+          <input type="radio" name="step" value="5" checked />
+          step 5
+        </label>
+      </fieldset>
+
+      <figure class="chart">
+        <svg
+          class="chart__svg"
+          viewBox="0 0 800 400"
+          role="img"
+          aria-label="화면 너비에 따른 세 가지 방식의 글자 크기 그래프"
+        ></svg>
+        <figcaption class="legend">
+          <span class="legend__item legend__item--stepped">계단식</span>
+          <span class="legend__item legend__item--fluid">
+            플루이드 (단일 구간)
+          </span>
+          <span class="legend__item legend__item--piecewise">
+            플루이드 (구간별)
+          </span>
+        </figcaption>
+      </figure>
+
+      <label class="scrub">
+        가상 화면 너비
+        <output class="scrub__value">1024px</output>
+        <input
+          class="scrub__input"
+          type="range"
+          min="320"
+          max="1600"
+          step="1"
+          value="1024"
+        />
+      </label>
+
+      <section class="compare">
+        <div class="compare__item compare__item--stepped">
+          <p class="compare__label">
+            계단식 ·
+            <span class="compare__px"></span>
+          </p>
+          <p class="compare__sample">가나다 Aa</p>
+        </div>
+        <div class="compare__item compare__item--fluid">
+          <p class="compare__label">
+            플루이드 (단일 구간) ·
+            <span class="compare__px"></span>
+          </p>
+          <p class="compare__sample">가나다 Aa</p>
+        </div>
+        <div class="compare__item compare__item--piecewise">
+          <p class="compare__label">
+            플루이드 (구간별) ·
+            <span class="compare__px"></span>
+          </p>
+          <p class="compare__sample">가나다 Aa</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

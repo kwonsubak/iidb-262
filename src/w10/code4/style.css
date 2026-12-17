@@ -1,0 +1,208 @@
+/* W11-4 OKLCH: 사람의 눈을 기준으로 한 색
+   oklch(L C H)
+   - L: 지각 명도 0% (검정) ~ 100% (흰색)
+   - C: 채도 0 (무채색) ~ 약 0.37
+   - H: 색상각 0 ~ 360 */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap");
+
+:root {
+  /* JS 슬라이더가 이 두 값을 바꿉니다 */
+  --h: 255;
+  --c: 0.19;
+
+  /* 기준 색: 슬라이더의 H, C를 따르는 명도 55%의 색 */
+  --brand: oklch(55% var(--c) var(--h));
+
+  --ink: oklch(25% 0 0);
+  --muted: oklch(50% 0 0);
+  --line: oklch(90% 0 0);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  line-height: 1.6;
+  color: var(--ink);
+  background: oklch(98% 0 0);
+  padding: 1.5rem;
+}
+
+.lab {
+  max-width: 60rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 3rem;
+}
+
+.block {
+  display: grid;
+  gap: 1rem;
+}
+
+.block h2 {
+  font-size: 1.25rem;
+}
+
+.note {
+  font-size: 0.875rem;
+  color: var(--muted);
+  max-width: 65ch;
+}
+
+code {
+  font-size: 0.9em;
+  background: oklch(92% 0 0);
+  padding: 0.1em 0.3em;
+  border-radius: 0.25em;
+}
+
+/* ---------- ① HSL vs OKLCH ---------- */
+.toggle {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+/* 체크박스가 켜지면 비교 영역을 흑백으로 (:has 활용) */
+:root:has(#grayscale:checked) .compare {
+  filter: grayscale(1);
+}
+
+.compare {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.compare__label {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+.chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr));
+  gap: 0.5rem;
+}
+
+.chip {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  color: oklch(20% 0 0);
+}
+
+/* ---------- ② 명도 단계 ---------- */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.controls label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.controls input {
+  width: 100%;
+  accent-color: var(--brand);
+}
+
+.scale {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr));
+  gap: 0.25rem;
+}
+
+.swatch {
+  /* 각 칸은 style 속성의 --l(명도), --k(채도 비율)만 다르다 */
+  background: oklch(var(--l) calc(var(--c) * var(--k)) var(--h));
+  min-height: 6rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.7rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  color: oklch(20% 0 0);
+}
+
+/* 어두운 칸(L 60% 이하)은 흰 글자 */
+.swatch:nth-child(n + 5) {
+  color: oklch(98% 0 0);
+}
+
+.code {
+  background: var(--ink);
+  color: oklch(95% 0 0);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+}
+
+.code code {
+  background: none;
+  padding: 0;
+}
+
+/* ---------- ③ 상대 색상 문법 ---------- */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.button {
+  font: inherit;
+  font-weight: 700;
+  padding: 0.75em 1.5em;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  color: oklch(98% 0 0);
+  background: var(--brand);
+  transition: background-color 150ms ease;
+}
+
+/* 기준 색에서 명도(l)만 낮춘다. c와 h는 그대로 */
+.button:hover {
+  background: oklch(from var(--brand) calc(l - 0.08) c h);
+}
+
+.button:active {
+  background: oklch(from var(--brand) calc(l - 0.16) c h);
+}
+
+/* 연한 버튼: 기준 색의 명도는 높이고 채도는 줄인다 */
+.button--soft {
+  color: oklch(from var(--brand) 35% c h);
+  background: oklch(from var(--brand) 92% calc(c * 0.3) h);
+}
+
+.button--soft:hover {
+  background: oklch(from var(--brand) 86% calc(c * 0.4) h);
+}
+
+.button--soft:active {
+  background: oklch(from var(--brand) 80% calc(c * 0.5) h);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 3px;
+}

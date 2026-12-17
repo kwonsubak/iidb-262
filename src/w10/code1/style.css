@@ -1,0 +1,142 @@
+/* =========================================================
+   W11-1 계단식 타입 스케일 (Stepped Type Scale)
+   - 글자 크기 = 기준 크기 × 배수 ^ 단계
+   - 브레이크포인트마다 '기준 크기'와 '배수' 두 개만 바꾼다.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap");
+
+/* ---------- 1. 타입 스케일 토큰 ---------- */
+:root {
+  /* Mobile (~767px): 16px × 1.2 */
+  --type-base: 1rem;
+  --type-ratio: 1.2;
+  --range-name: "Mobile · 16px × 1.2";
+
+  /* 단계별 크기: pow(배수, 단계)로 계산 */
+  --step--1: calc(var(--type-base) / var(--type-ratio));
+  --step-0: var(--type-base);
+  --step-1: calc(var(--type-base) * var(--type-ratio));
+  --step-2: calc(var(--type-base) * pow(var(--type-ratio), 2));
+  --step-3: calc(var(--type-base) * pow(var(--type-ratio), 3));
+  --step-4: calc(var(--type-base) * pow(var(--type-ratio), 4));
+  --step-5: calc(var(--type-base) * pow(var(--type-ratio), 5));
+}
+
+/* Tablet (768px~): 17px × 1.25 */
+@media (min-width: 48rem) {
+  :root {
+    --type-base: 1.0625rem;
+    --type-ratio: 1.25;
+    --range-name: "Tablet · 17px × 1.25";
+  }
+}
+
+/* Desktop (1440px~): 18px × 1.333 */
+@media (min-width: 90rem) {
+  :root {
+    --type-base: 1.125rem;
+    --type-ratio: 1.333;
+    --range-name: "Desktop · 18px × 1.333";
+  }
+}
+
+/* ---------- 2. 리셋 & 기본 ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: oklch(25% 0 0);
+  background: oklch(98% 0 0);
+  padding: 1.5rem;
+}
+
+/* ---------- 3. 화면 상단 정보 표시 ---------- */
+.readout {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 2rem;
+  font-size: 0.875rem; /* 정보 표시는 스케일과 무관하게 고정 */
+  background: oklch(25% 0 0);
+  color: oklch(98% 0 0);
+  border-radius: 0.5rem;
+  z-index: 1;
+}
+
+/* 현재 구간 이름은 JS 없이 CSS 변수만으로 표시 */
+.readout__range::after {
+  content: var(--range-name);
+}
+
+/* ---------- 4. 스케일 견본 ---------- */
+.specimen {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 4rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr; /* 좁은 화면: 라벨 위, 견본 아래 */
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 0.5rem;
+  border-bottom: 1px solid oklch(90% 0 0);
+}
+
+@media (min-width: 48rem) {
+  .row {
+    grid-template-columns: 9rem 1fr; /* 넓은 화면: 라벨 왼쪽, 견본 오른쪽 */
+  }
+}
+
+.row__meta {
+  font-size: 0.75rem;
+  color: oklch(50% 0 0);
+  font-variant-numeric: tabular-nums;
+}
+
+.row__sample {
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- 5. 실제 글에 적용한 모습 ---------- */
+.article {
+  max-width: 65ch;
+}
+
+.article > * + * {
+  margin-top: 1em;
+}
+
+.article h1 {
+  font-size: var(--step-5);
+  line-height: 1.1;
+}
+
+.article h2 {
+  font-size: var(--step-3);
+  line-height: 1.2;
+  margin-top: 1.5em;
+}
+
+.article code {
+  font-size: 0.9em;
+  background: oklch(92% 0 0);
+  padding: 0.1em 0.3em;
+  border-radius: 0.25em;
+}

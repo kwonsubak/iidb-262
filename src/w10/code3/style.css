@@ -1,0 +1,213 @@
+/* W11-3 세 가지 글자 크기 시스템 그래프 */
+
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap");
+
+:root {
+  /* 세 방식의 색: 같은 명도(L)·채도(C), 색상(H)만 다르게 → OKLCH의 장점 */
+  --c-stepped: oklch(60% 0.17 30);
+  --c-fluid: oklch(60% 0.17 255);
+  --c-piecewise: oklch(60% 0.17 145);
+  --c-ink: oklch(25% 0 0);
+  --c-muted: oklch(55% 0 0);
+  --c-line: oklch(90% 0 0);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Noto Sans KR", sans-serif;
+  line-height: 1.5;
+  color: var(--c-ink);
+  background: oklch(98% 0 0);
+  padding: 1.5rem;
+}
+
+.lab {
+  max-width: 60rem;
+  margin-inline: auto;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.lab__head h1 {
+  font-size: 1.5rem;
+}
+
+.lab__head p {
+  font-size: 0.875rem;
+  color: var(--c-muted);
+}
+
+/* 단계 선택 */
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border: 0;
+}
+
+.steps legend {
+  float: left;
+  margin-right: 0.5rem;
+  color: var(--c-muted);
+}
+
+.steps label {
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+
+.steps input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* 선택된 단계 칩: :has()로 부모 label에 스타일 */
+.steps label:has(input:checked) {
+  background: var(--c-ink);
+  color: oklch(98% 0 0);
+  border-color: var(--c-ink);
+}
+
+.steps label:has(input:focus-visible) {
+  outline: 2px solid var(--c-fluid);
+  outline-offset: 2px;
+}
+
+/* 그래프 */
+.chart {
+  background: white;
+  border: 1px solid var(--c-line);
+  border-radius: 0.75rem;
+  padding: 1rem;
+}
+
+.chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.chart__svg text {
+  font-size: 12px;
+  fill: var(--c-muted);
+}
+
+.grid-line {
+  stroke: var(--c-line);
+}
+
+.bp-line {
+  stroke: var(--c-muted);
+  stroke-dasharray: 4 4;
+}
+
+.series {
+  fill: none;
+  stroke-width: 3;
+}
+
+.series--stepped {
+  stroke: var(--c-stepped);
+}
+.series--fluid {
+  stroke: var(--c-fluid);
+}
+.series--piecewise {
+  stroke: var(--c-piecewise);
+  stroke-dasharray: 8 4;
+}
+
+.marker {
+  stroke: var(--c-ink);
+  stroke-width: 1.5;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+
+.legend__item::before {
+  content: "";
+  display: inline-block;
+  width: 1.5rem;
+  height: 3px;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  background: currentColor;
+}
+
+.legend__item--stepped::before {
+  background: var(--c-stepped);
+}
+.legend__item--fluid::before {
+  background: var(--c-fluid);
+}
+.legend__item--piecewise::before {
+  background: var(--c-piecewise);
+}
+
+/* 슬라이더 */
+.scrub {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.scrub__value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.scrub__input {
+  width: 100%;
+  accent-color: var(--c-ink);
+}
+
+/* 비교 견본 */
+.compare {
+  display: grid;
+  gap: 1rem;
+}
+
+.compare__item {
+  padding: 1rem;
+  border-left: 4px solid;
+  background: white;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.compare__item--stepped {
+  border-color: var(--c-stepped);
+}
+.compare__item--fluid {
+  border-color: var(--c-fluid);
+}
+.compare__item--piecewise {
+  border-color: var(--c-piecewise);
+}
+
+.compare__label {
+  font-size: 0.75rem;
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.compare__sample {
+  font-weight: 700;
+  line-height: 1.1;
+}

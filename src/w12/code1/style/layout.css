@@ -1,0 +1,51 @@
+:root {
+  --base: 1rem;
+  --mult: 2;
+  --fs-0: calc(var(--base) * pow(var(--mult), 0));
+  --fs-1: calc(var(--base) * pow(var(--mult), 1));
+  --fs-2: calc(var(--base) * pow(var(--mult), 2));
+  --fs-3: calc(var(--base) * pow(var(--mult), 3));
+  --fs-4: calc(var(--base) * pow(var(--mult), 4));
+}
+
+h1 {
+  font-size: (var) --fs-4;
+}
+h2 {
+  font-size: (var) --fs-3;
+}
+h3 {
+  font-size: (var) --fs-2;
+}
+h4 {
+  font-size: (var) --fs-1;
+}
+h5 {
+  font-size: (var) --fs-0;
+}
+
+.wrapper {
+  max-width: 80rem;
+  padding: 2.5rem;
+  background: oklch(0.8 0.2 240);
+  margin-inline: auto;
+
+  > img {
+    margin-inline: auto;
+  }
+}
+
+.yt {
+  max-width: 100%;
+  /* aspect-ratio: 560/315; */
+  /* aspect-ratio: attr(data-www number, 560) / attr(data-hhh number, 315); */
+  --w: attr(data-www.number, 560);
+  --h: attr(data-www.number, 315);
+
+  --mx: attr(data-max-width-px, 100%);
+  max-width: var(max);
+}
+
+.flow > *:has(+ *) {
+  margin-block-end: 0.75em;
+}

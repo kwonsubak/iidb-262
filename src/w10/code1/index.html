@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <!-- W11-1 계단식 타입 스케일 (Stepped Type Scale)
+     CodePen의 미리보기 창 너비를 조절해 보세요.
+     768px, 1440px을 넘는 순간 글자 크기가 계단처럼 '탁' 하고 바뀝니다. -->
+
+    <header class="readout">
+      <p>
+        화면 너비
+        <strong class="readout__vw">-</strong>
+      </p>
+      <p>
+        현재 구간
+        <strong class="readout__range"></strong>
+      </p>
+    </header>
+
+    <main class="specimen">
+      <div class="row">
+        <p class="row__meta">
+          step 5 ·
+          <span class="row__px">-</span>
+        </p>
+        <p class="row__sample" style="font-size: var(--step-5)">
+          정보인터랙션디자인
+        </p>
+      </div>
+      <div class="row">
+        <p class="row__meta">
+          step 4 ·
+          <span class="row__px">-</span>
+        </p>
+        <p class="row__sample" style="font-size: var(--step-4)">
+          정보인터랙션디자인
+        </p>
+      </div>
+      <div class="row">
+        <p class="row__meta">
+          step 3 ·
+          <span class="row__px">-</span>
+        </p>
+        <p class="row__sample" style="font-size: var(--step-3)">
+          정보인터랙션디자인
+        </p>
+      </div>
+      <div class="row">
+        <p class="row__meta">
+          step 2 ·
+          <span class="row__px">-</span>
+        </p>
+        <p class="row__sample" style="font-size: var(--step-2)">
+          정보인터랙션디자인
+        </p>
+      </div>
+      <div class="row">
+        <p class="row__meta">
+          step 1 ·
+          <span class="row__px">-</span>
+        </p>
+        <p class="row__sample" style="font-size: var(--step-1)">
+          정보인터랙션디자인
+        </p>
+      </div>
+      <div class="row">
+        <p class="row__meta">
+          step 0 ·
+          <span class="row__px">-</span>
+        </p>
+        <p class="row__sample" style="font-size: var(--step-0)">
+          정보인터랙션디자인 — 본문 크기입니다.
+        </p>
+      </div>
+      <div class="row">
+        <p class="row__meta">
+          step -1 ·
+          <span class="row__px">-</span>
+        </p>
+        <p class="row__sample" style="font-size: var(--step--1)">
+          정보인터랙션디자인 — 캡션, 메타 정보
+        </p>
+      </div>
+    </main>
+
+    <article class="article">
+      <h1>타입 스케일은 숫자 목록이 아니라 규칙입니다</h1>
+      <p>
+        기준 크기 하나와 배수 하나만 정하면 모든 글자 크기가 계산됩니다. 이
+        예제에서는 브레이크포인트마다 기준 크기와 배수 두 개만 바꾸고, 나머지
+        단계는
+        <code>pow()</code>
+        함수가 알아서 계산합니다.
+      </p>
+      <h2>본문은 조금, 제목은 많이</h2>
+      <p>
+        배수가 커지면 본문(step 0)은 거의 그대로인데, 단계가 높은 제목일수록
+        훨씬 크게 변합니다. 창 너비를 767px과 768px 사이에서 왔다 갔다 하며 h1과
+        이 문단의 변화량을 비교해 보세요.
+      </p>
+    </article>
+  </body>
+</html>

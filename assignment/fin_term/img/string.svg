@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 100" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="cream">
+      <stop stop-color="#f0a035"/><stop offset=".4" stop-color="#fff8c6"/>
+      <stop offset=".7" stop-color="#ffed94"/><stop offset="1" stop-color="#d66b17"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#cream)" d="M0 0H20C9 14 12 31 12 40C10 84 15 95 20 100H0C10 76 9 23 0 0"/>
+</svg>

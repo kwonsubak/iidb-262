@@ -1,0 +1,14 @@
+* {
+  margin: 0;
+  padding: 0;
+}
+body {
+  margin: 0;
+  background: oklch(0.98 0 0);
+}
+
+img,
+iframe {
+  max-width: 100%;
+  display: block;
+}

@@ -1,0 +1,826 @@
+/* 01. 공통 색과 글자. 제목용 영문 서체도 폴더에 들어 있다. */
+@font-face {
+  font-family: Dough;
+  src: url("../fonts/dough.ttf") format("truetype");
+  font-display: swap;
+}
+:root {
+  --red: #b3151c;
+  --ivory: #fff0ce;
+  --dark: #7c0d12;
+  --pie: 350px;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+figure {
+  margin: 0;
+}
+body {
+  font-family: Arial, sans-serif;
+  color: var(--ivory);
+  background: var(--red);
+}
+main {
+  position: relative;
+  overflow: clip;
+}
+label,
+button {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* 02. 모바일 기본 배치. 큰 화면에서는 아래 미디어 쿼리가 칸만 바꾼다. */
+.poster {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 40px minmax(93px, 1fr) 89px 350px 78px minmax(119px, 1fr);
+  place-items: center;
+  height: 100vh;
+  height: 100svh;
+  min-height: 812px;
+  padding: 22px 0 21px;
+}
+.bar,
+.taste,
+.center,
+h1 {
+  margin-top: 3vw;
+  grid-column: 1 / -1;
+}
+.taste {
+  grid-row: 2;
+}
+.center {
+  grid-row: 4;
+}
+h1 {
+  grid-row: 6;
+}
+.menu {
+  display: contents;
+}
+.left label {
+  grid-column: 1;
+  justify-self: start;
+}
+.right label {
+  grid-column: 2;
+  justify-self: end;
+}
+.menu label:first-child {
+  margin-top: 10px;
+  grid-row: 3;
+  align-self: start;
+  flex-direction: column-reverse;
+}
+.menu label:last-child {
+  grid-row: 5;
+  align-self: end;
+  margin-bottom: 4px;
+}
+
+/* 03. 인쇄물처럼 위아래 체크, 아래로 갈수록 커지는 망점, 옅은 종이결 */
+main::before,
+main::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  width: 100%;
+  height: 16px;
+  background: repeating-conic-gradient(var(--red) 0 25%, var(--ivory) 0 50%)
+    center / 16px 16px;
+  pointer-events: none;
+}
+main::before {
+  top: 0;
+}
+main::after {
+  bottom: 0;
+}
+.poster::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 50% 0 0;
+  background:
+    url("../img/halftone.svg") repeat-x top center / 16px 183px,
+    linear-gradient(transparent 182px, var(--ivory) 182px);
+}
+.poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/paper.png");
+  opacity: 0.063;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* 04. 윗줄. 가로로 정렬되는 요소에는 Flexbox를 쓴다. */
+.tools,
+.tools > *,
+.pick,
+.menu label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.bar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+}
+.logo {
+  margin-left: 1vw;
+  justify-self: start;
+  width: clamp(90px, 61.374px + 7.634vw, 120px);
+  height: clamp(60px, 40.916px + 5.089vw, 80px);
+  transform: none;
+  align-items: center;
+  transform: none;
+}
+
+.pick {
+  justify-self: center;
+  font-family: helvetica;
+  gap: 7px;
+  width: 175px;
+  height: 36px;
+  border: 1.5px solid;
+  border-radius: 50%;
+  font-size: 14px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+.pick::before,
+.pick::after {
+  content: "★";
+  font:
+    11px Arial,
+    sans-serif;
+}
+
+.tools {
+  margin-right: 3vw;
+  justify-self: end;
+  gap: clamp(5px, 1.042vw, 8px);
+}
+
+.tools svg {
+  width: 1.3125em;
+  height: 1.3125em;
+}
+
+.tools > * {
+  color: inherit;
+  width: clamp(28px, 19.667px + 1.736vw, 33px);
+  height: clamp(28px, 19.667px + 1.736vw, 33px);
+  background: transparent;
+  padding: 0;
+  border: 1.5px solid;
+  border-radius: 50%;
+}
+.tools > *:hover {
+  background: var(--ivory);
+  color: var(--red);
+  border-color: var(--ivory);
+}
+.tools span {
+  width: 0.625em;
+  height: 0.8125em;
+  border-inline: 3px solid;
+}
+
+.brand,
+h1,
+.taste,
+.menu span {
+  font-family: Dough, Georgia, serif;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.taste .brand {
+  width: 74px;
+  letter-spacing: 10px;
+  line-height: 1.03;
+  letter-spacing: 0.1px;
+  text-align: center;
+  transform: rotate(-8deg) skewX(-8deg);
+}
+
+#pause:checked ~ .bar .tools span {
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-left: 11px solid currentColor;
+  border-right: none;
+  margin-left: 3px;
+}
+
+/* 05. 같은 그리드 칸에 겹쳐 놓은 맛 이름 */
+.taste {
+  padding-inline: 0.625rem;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  font-size: 65px;
+  white-space: nowrap;
+  text-shadow: 0 5px var(--dark);
+}
+.taste span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.taste .mystery {
+  visibility: visible;
+  filter: blur(13px);
+}
+
+input[type="radio"]:checked ~ .taste .mystery {
+  visibility: hidden;
+}
+#choco:checked ~ .taste .choco,
+#banana:checked ~ .taste .banana,
+#berry:checked ~ .taste .berry,
+#mint:checked ~ .taste .mint {
+  visibility: visible;
+  animation: reveal 0.45s ease-out;
+}
+@keyframes reveal {
+  from {
+    opacity: 0.2;
+    filter: blur(10px);
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+/* 06. 재료 메뉴. 사진 자체는 모든 화면에서 104 × 87px이다. */
+.menu label {
+  font-size: clamp(16px, 12.068px + 1.04865vw, 20.121px);
+  position: relative;
+  flex-direction: column;
+  gap: 0;
+  width: 132px;
+  height: 115px;
+  color: var(--red);
+  background: var(--ivory);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--dark);
+  transition: background 0.2s;
+}
+.menu label::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1.5px solid;
+  border-radius: inherit;
+}
+.menu img {
+  display: block;
+  width: 6.5em;
+  height: 5.4375em;
+  object-fit: contain;
+  filter: drop-shadow(0 5px 3px #60190347);
+  transition: transform 0.25s;
+}
+.menu span {
+  font-size: 14px;
+  letter-spacing: -0.45px;
+}
+.menu [for="berry"] span {
+  font-size: 13px;
+}
+.menu label:hover img {
+  transform: translateY(-4px) rotate(-6deg);
+}
+.left label {
+  margin-left: -5px;
+  padding-left: 5px;
+}
+.right label {
+  margin-right: -5px;
+  padding-right: 5px;
+}
+.menu label:first-child {
+  padding-top: 7px;
+}
+.menu label:last-child {
+  padding-bottom: 7px;
+}
+.left label:first-child {
+  border-bottom-right-radius: 52px;
+}
+.right label:first-child {
+  border-bottom-left-radius: 52px;
+}
+.left label:last-child {
+  border-top-right-radius: 52px;
+}
+.right label:last-child {
+  border-top-left-radius: 52px;
+}
+
+#choco:checked ~ .left [for="choco"],
+#banana:checked ~ .left [for="banana"],
+#berry:checked ~ .right [for="berry"],
+#mint:checked ~ .right [for="mint"] {
+  background: #ffcf5c;
+}
+
+/* 07. 가운데 피자. 선택한 라디오 버튼에 따라 사진 한 장만 바꾼다. */
+.center {
+  --photo: url("../img/classic.webp");
+  position: relative;
+  height: var(--pie);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+#choco:checked ~ .center {
+  --photo: url("../img/choco-pizza.webp");
+}
+#banana:checked ~ .center {
+  --photo: url("../img/banana-pizza.webp");
+}
+#berry:checked ~ .center {
+  --photo: url("../img/berry-pizza.webp");
+}
+#mint:checked ~ .center {
+  --photo: url("../img/mint-pizza.webp");
+}
+
+.pizza {
+  display: block;
+  width: var(--pie);
+  height: var(--pie);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+.float {
+  position: relative;
+  display: block;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 1px #6c140855) drop-shadow(0 15px 11px #45130052);
+  animation: float 3.4s ease-in-out infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(5px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+#pause:checked ~ .center .float {
+  animation-play-state: paused;
+}
+@media (hover: hover) {
+  .pizza:hover {
+    transform: scale(1.04);
+  }
+}
+figcaption {
+  position: absolute;
+  width: 116px;
+  text-align: center;
+  top: calc(100% + 15px);
+  color: var(--dark);
+  font:
+    bold italic 15px/1.25 Georgia,
+    serif;
+  letter-spacing: -0.4px;
+}
+
+/* 08. 같은 사진의 서로 다른 부분을 보이게 잘라 한 조각을 만든다. */
+.base,
+.slice {
+  position: absolute;
+  inset: 0;
+  background: var(--photo) center / 100% 100% no-repeat;
+}
+.base {
+  clip-path: polygon(0 0, 29.3% 0, 50% 50%, 70.7% 0, 100% 0, 100% 100%, 0 100%);
+}
+.slice {
+  clip-path: polygon(29% 0, 50% 50.6%, 71% 0);
+  transition: transform 0.52s ease-in-out;
+}
+#pull:checked ~ .center .slice {
+  pointer-events: auto;
+  transform: translateY(-76px) rotate(2deg);
+  transition: transform 1s cubic-bezier(0.35, 0, 0.19, 1.12);
+}
+
+/* 피자 중심을 기준으로 치즈 가닥을 놓고 길게 늘렸다가 끊는다. */
+.cheese {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.cheese i {
+  position: absolute;
+  bottom: 0;
+  left: -8px;
+  width: 16px;
+  height: 79px;
+  transform-origin: bottom;
+  transform: scaleY(0);
+}
+.cheese i:nth-child(2) {
+  left: -29px;
+  bottom: 50px;
+}
+.cheese i:nth-child(3) {
+  left: 22px;
+  bottom: 71px;
+  width: 19px;
+}
+.cheese i:nth-child(4) {
+  left: -51px;
+  bottom: 108px;
+  width: 12px;
+}
+.cheese i:nth-child(5) {
+  left: 46px;
+  bottom: 128px;
+  width: 13px;
+}
+#pull:checked ~ .center .cheese i {
+  animation: stretch 1.12s both;
+}
+#pull:checked ~ .center .cheese i:nth-child(even) {
+  animation-duration: 0.94s;
+}
+@keyframes stretch {
+  0% {
+    transform: scaleY(0);
+  }
+  52% {
+    transform: scaleY(0.97);
+  }
+  70% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0);
+  }
+}
+
+/* 09. 피자 그림과 겹치는 마스코트, 아래쪽 메인 타이틀 */
+.mascot {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  width: 114px;
+  height: 121px;
+  background: url("../img/slice.webp") center / contain no-repeat;
+  transform: translate(-113px, 70px) rotate(-8deg);
+}
+/* 말풍선 */
+.bubble {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  display: grid;
+  place-content: center;
+  width: 100px;
+  height: 65px;
+  border-radius: 50%;
+  background: var(--ivory);
+  color: var(--red);
+  text-align: center;
+  text-transform: uppercase;
+  font:
+    15px/1.4 Dough,
+    Georgia,
+    serif;
+  transform: rotate(-10deg);
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 61px;
+  bottom: -7px;
+  border-top: 14px solid var(--ivory);
+  border-left: 15px solid transparent;
+}
+.bubble strong {
+  font-weight: normal;
+  font-size: 21px;
+}
+.bubble span:last-child {
+  display: none;
+}
+#pull:checked ~ .bubble {
+  opacity: 0;
+  pointer-events: none;
+}
+#pull:checked ~ .bubble span:first-child {
+  display: none;
+}
+#pull:checked ~ .bubble span:last-child {
+  display: block;
+}
+h1 {
+  font-size: 93px;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--ivory);
+  -webkit-text-stroke: 8px var(--red);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 6px var(--red));
+  transform: translateY(-2px);
+}
+
+/* 11. PC. 두 개의 여백 열을 추가하고 메뉴를 안으로 옮긴다. */
+@media (min-width: 1000px) {
+  .poster {
+    grid-template-columns: 1fr 176px clamp(510px, 47%, 700px) 176px 1fr;
+    grid-template-rows: 44px minmax(94px, 1fr) 388px minmax(130px, 1fr);
+    min-height: 740px;
+  }
+  .menu {
+    margin-inline: 50px;
+    justify-self: center;
+  }
+  .left {
+    grid-column: 2;
+    transform: rotate(-6deg);
+  }
+  .right {
+    grid-column: 4;
+    transform: rotate(6deg);
+  }
+  .menu label:first-child,
+  .menu label:last-child {
+    width: 132px;
+    height: 115px;
+    margin: 0;
+    padding: 0;
+  }
+  .center,
+  .mascot {
+    grid-column: 3;
+  }
+  .mascot {
+    transform: translate(-164px, 110px) rotate(-9deg);
+  }
+
+  .bubble {
+    grid-column: 3;
+    transform: translate(clamp(-217px, -16vw, -166px), 1px) rotate(-10deg);
+  }
+  #pull:checked ~ .center .slice {
+    transform: translate(70px, -40px) rotate(3deg);
+  }
+  .cheese i {
+    height: 84px;
+  }
+}
+
+/* 12. 키보드 포커스와 기기의 동작 줄이기 설정 */
+#choco:focus-visible ~ .left [for="choco"],
+#banana:focus-visible ~ .left [for="banana"],
+#berry:focus-visible ~ .right [for="berry"],
+#mint:focus-visible ~ .right [for="mint"],
+#pause:focus-visible ~ .bar [for="pause"],
+#pull:focus-visible ~ .center .pizza,
+button:focus-visible {
+  outline: 4px solid #3475ff;
+  outline-offset: 3px;
+}
+
+/* 10. 태블릿. 메뉴 두 개를 양쪽 가장자리에 세로로 모은다. */
+@media (min-width: 768px) {
+  .poster {
+    grid-template-columns: 1fr minmax(394px, 1.8fr) 1fr;
+    grid-template-rows: 54px minmax(100px, 1fr) 392px minmax(136px, 1fr);
+    min-height: 766px;
+    padding: 44px 0 40px;
+  }
+  main::before,
+  main::after {
+    height: 32px;
+    background-size: 32px 32px;
+  }
+  .menu {
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .left {
+    grid-column: 1;
+    justify-self: start;
+  }
+  .right {
+    grid-column: 3;
+    justify-self: end;
+  }
+  .menu label,
+  .menu label:first-child,
+  .menu label:last-child {
+    width: 166px;
+    height: 163px;
+    border-radius: 20px;
+    gap: 8px;
+    flex-direction: column;
+    padding: 0;
+    margin-bottom: 0;
+  }
+  .center,
+  .mascot {
+    grid-column: 2;
+    grid-row: 3;
+  }
+  .center {
+    height: auto;
+  }
+  figcaption {
+    position: static;
+    width: auto;
+  }
+  .mascot {
+    transform: translate(-13.5rem, 7.0625rem) rotate(-9deg);
+  }
+  .bubble {
+    grid-column: 2;
+    transform: translate(-14.375rem, 0.25rem) rotate(-10deg);
+  }
+  #pull:checked ~ .bubble {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .taste {
+    width: 100%;
+    padding-inline: 16px;
+    box-sizing: border-box;
+    container-type: inline-size;
+    font-size: clamp(62px, 53.48px + 1.5vw, 65px);
+  }
+
+  .taste .berry {
+    font-size: min(1em, 11.5cqi + 1px);
+  }
+
+  .taste .mint {
+    font-size: min(1em, 12.9cqi + 1px);
+  }
+  .taste::before,
+  .taste::after {
+    content: "";
+    position: absolute;
+    top: clamp(0px, 5vw, 56px);
+    width: clamp(100px, 12vw, 150px);
+    aspect-ratio: 150 / 90;
+    background: url("../img/swoop.svg") center / contain no-repeat;
+  }
+
+  .taste::before {
+    right: calc(100% + clamp(10px, 8vw - 50px, 70px));
+  }
+
+  .taste::after {
+    left: calc(100% + clamp(10px, 8vw - 50px, 70px));
+    transform: scaleX(-1);
+  }
+  h1 {
+    grid-row: 4;
+  }
+  /* 조각이 위 제목을 가리지 않도록 오른쪽 위로 뽑는다. */
+  .base {
+    clip-path: polygon(0 0, 88.4% 0, 50% 50%, 100% 43.4%, 100% 100%, 0 100%);
+  }
+  .slice {
+    clip-path: polygon(88% 0, 49.6% 50.2%, 100% 43.7%, 100% 0);
+  }
+  .cheese {
+    transform: rotate(60deg);
+  }
+  #pull:checked ~ .center .slice {
+    transform: translate(43px, -25px) rotate(3deg);
+  }
+  .cheese i {
+    height: 54px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 882px) {
+  .poster {
+    grid-template-rows:
+      54px
+      minmax(96px, 1fr)
+      90px
+      392px
+      minmax(136px, 1fr);
+    min-height: 852px;
+  }
+
+  .bubble {
+    grid-column: 2;
+    grid-row: 3;
+    transform: rotate(-10deg);
+  }
+
+  .center,
+  .menu {
+    grid-row: 4;
+  }
+
+  h1 {
+    grid-row: 5;
+  }
+}
+
+@media (max-width: 910px) {
+  .bar {
+    margin-top: 6vw;
+    margin-bottom: 3vw;
+  }
+  .mascot {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .menu label {
+    width: clamp(120px, 75.995px + 11.7347vw, 166px);
+    height: clamp(110px, 59.298px + 13.5204vw, 163px);
+    font-size: clamp(14px, 8.572px + 1.4474vw, 19.674px);
+  }
+
+  .menu img {
+    width: 6.5em;
+    height: 5.4375em;
+  }
+
+  .menu span {
+    font-size: 0.875em;
+    letter-spacing: -0.03em;
+  }
+
+  .menu [for="berry"] span {
+    font-size: 0.8125em;
+  }
+}
+
+@media (min-width: 375px) and (max-width: 675px) {
+  h1 {
+    font-size: clamp(65px, 30px + 9.3333vw, 93px);
+  }
+
+  .taste {
+    font-size: clamp(40px, 18.75px + 5.6667vw, 57px);
+  }
+}
+
+@media (max-width: 374px) {
+  h1 {
+    font-size: 65px;
+  }
+  .taste {
+    font-size: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .pizza:hover {
+    transform: none;
+  }
+  .tools label {
+    display: none;
+  }
+  #pause {
+    display: none;
+  }
+}

@@ -1,0 +1,42 @@
+:root {
+  —vw-mn: 25rem;
+  —vw-mx: 80rem;
+  —vw-norm: progress(100vw, var(—vw-mn), var(—vw-mx));
+
+  —base-mn: 0.875rem;
+  —base-mx: 1.25rem;
+  —base: calc(var(—base-mn) + (var(—base-mx) - var(—base-mn)) * var(—vw-norm));
+
+  —mult-mn: 1.125;
+  —mult-mx: 2;
+  —mult: calc(var(—mult-mn) + (var(—mult-mx) - var(—mult-mn)) * var(—vw-norm));
+
+  —fs-0: calc(var(—base) * pow(var(—mult), 0));
+  —fs-1: calc(var(—base) * pow(var(—mult), 1));
+  —fs-2: calc(var(—base) * pow(var(—mult), 2));
+  —fs-3: calc(var(—base) * pow(var(—mult), 3));
+  —fs-4: calc(var(—base) * pow(var(—mult), 4));
+}
+h1 {
+  font-size: var(—fs-4);
+}
+h2 {
+  font-size: var(—fs-3);
+}
+h3 {
+  font-size: var(—fs-2);
+}
+p {
+  font-size: var(—fs-1);
+}
+
+.output {
+  &::after {
+    counter-reset: aaaa calc(var(—vw-norm) * 100);
+    content: counter(aaaa);
+  }
+}
+
+.wrapper {
+  padding-inline: calc(1rem + (2.5rem - 1rem) * var(—vw-norm));
+}

@@ -1,0 +1,38 @@
+:root {
+  --base: 1rem;
+  --mult: 1.25;
+  --fs-0: calc(var(--base) * pow(var(--mult), 0));
+  --fs-1: calc(var(--base) * pow(var(--mult), 1));
+  --fs-2: calc(var(--base) * pow(var(--mult), 2));
+  --fs-3: calc(var(--base) * pow(var(--mult), 3));
+  --fs-4: calc(var(--base) * pow(var(--mult), 4));
+}
+h1 {
+  font-size: var(--fs-4);
+}
+h2 {
+  font-size: var(--fs-3);
+}
+h3 {
+  font-size: var(--fs-2);
+}
+h4 {
+  font-size: var(--fs-1);
+}
+
+.wrapper {
+  > img {
+    margin-inline: auto;
+  }
+}
+
+.yt {
+  --w: attr(data-www number, 560);
+  --h: attr(data-hhh number, 315);
+  aspect-ratio: var(--w) / var(--h);
+
+  --mx: attr(data-max-width px, 100%);
+  max-width: var(--mx);
+
+  margin-inline: auto;
+}
